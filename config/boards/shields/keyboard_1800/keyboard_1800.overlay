@@ -1,11 +1,21 @@
 #include "keyboard_1800.dtsi"
 #include <dt-bindings/led/led.h>
 
+/delete-node/ &{/ext-power};
+/delete-node/ &{/vbatt};
+
 / {
     ext-power {
-        /delete-property/ control-gpios;
+        compatible = "zmk,ext-power-generic";
         control-gpios = <&gpio0 26 GPIO_ACTIVE_HIGH>;
         init-delay-ms = <50>;
+    };
+
+    vbatt: vbatt {
+        compatible = "zmk,battery-voltage-divider";
+        io-channels = <&adc 5>;
+        output-ohms = <1000000>;
+        full-ohms = <2000000>;
     };
 
     kscan0: kscan {
@@ -47,12 +57,6 @@
     chosen {
         zmk,underglow = &led_strip;
     };
-};
-
-&vbatt {
-    io-channels = <&adc 5>;
-    output-ohms = <1000000>;
-    full-ohms = <2000000>;
 };
 
 &pinctrl {
@@ -120,4 +124,3 @@
         color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
     };
 };
-
