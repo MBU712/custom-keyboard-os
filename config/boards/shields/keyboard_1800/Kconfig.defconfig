@@ -1,6 +1,6 @@
 if SHIELD_KEYBOARD_1800
 
 config ZMK_KEYBOARD_NAME
-    default "Mohammad's Custom Keyboard"
+    default "MohammadBoard"
 
 endif
