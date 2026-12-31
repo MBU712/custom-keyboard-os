@@ -2,6 +2,12 @@
 #include <dt-bindings/led/led.h>
 
 / {
+    ext-power {
+        /delete-property/ control-gpios;
+        control-gpios = <&gpio0 26 GPIO_ACTIVE_HIGH>;
+        init-delay-ms = <50>;
+    };
+
     kscan0: kscan {
         compatible = "zmk,kscan-gpio-matrix";
         wakeup-source;
@@ -41,10 +47,6 @@
     chosen {
         zmk,underglow = &led_strip;
     };
-};
-
-&EXT_POWER {
-    control-gpios = <&gpio0 26 GPIO_ACTIVE_HIGH>;
 };
 
 &vbatt {
@@ -118,3 +120,4 @@
         color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
     };
 };
+
