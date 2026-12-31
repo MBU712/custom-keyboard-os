@@ -39,8 +39,10 @@
     };
 };
 
-&EXT_POWER {
-    control-gpios = <&gpio0 26 GPIO_ACTIVE_HIGH>;
+/ {
+    EXT_POWER {
+         control-gpios = <&gpio0 26 GPIO_ACTIVE_HIGH>;
+    };
 };
 
 &vbatt {
