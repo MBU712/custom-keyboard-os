@@ -24,12 +24,6 @@
             ;
     };
 
-    ext-power {
-        compatible = "zmk,ext-power-generic";
-        control-gpios = <&gpio0 26 GPIO_ACTIVE_HIGH>;
-        init-delay-ms = <50>;
-    };
-
     encoder: encoder {
         compatible = "alps,ec11";
         a-gpios = <&gpio0 12 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
@@ -44,12 +38,20 @@
         triggers-per-rotation = <24>;
     };
 
-    vbatt: vbatt {
-        compatible = "zmk,battery-voltage-divider";
-        io-channels = <&adc 5>;
-        output-ohms = <1000000>;
-        full-ohms = <2000000>;
+    chosen {
+        zmk,underglow = &led_strip;
     };
+};
+
+&ext_power {
+    control-gpios = <&gpio0 26 GPIO_ACTIVE_HIGH>;
+    init-delay-ms = <50>;
+};
+
+&vbatt {
+    io-channels = <&adc 5>;
+    output-ohms = <1000000>;
+    full-ohms = <2000000>;
 };
 
 &pinctrl {
@@ -115,11 +117,5 @@
         spi-one-frame = <0x70>;
         spi-zero-frame = <0x40>;
         color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
-    };
-};
-
-/ {
-    chosen {
-        zmk,underglow = &led_strip;
     };
 };
